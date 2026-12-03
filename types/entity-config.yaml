@@ -1,0 +1,18 @@
+GiftIdea:
+  prompt: >-
+    Provide one gift or flower idea. title: MAX 60 CHARACTERS.
+    price: short price or empty. why: MAX 120 CHARACTERS.
+    Use web search for a real product photo.
+  title: "Gift idea"
+  isImageOnly: false
+  primaryContentLabel: "Gift idea"
+  textModel: "auto"
+  imageConfig:
+    image:
+      imageType: "web_search"
+      imageModel: "auto"
+      title: "Gift photo"
+  historyContract:
+    strategy: "fields"
+    fields: ["title"]
+    instruction: "Do not repeat these previous ideas."
