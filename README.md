@@ -34,3 +34,7 @@ Live URL (after Pages enable): `https://lilith-ciara.github.io/birthdays/`
 - `manifest.webmanifest`, `icon-192.png`, `icon-512.png` — PWA
 
 Keep existing Wabi source (`web/`, `store/`, `types/`, `business-logic.ts`) for reference — the standalone PWA does not depend on it.
+
+## Ringtones (updated)
+
+Spooky-but-melodious gothic chimes (soft, hummable): Midnight Lullaby (default), Gothic Music Box, Batwing Nocturne, Moonlit Requiem, Velvet Crypt, Phantom Carousel. Same set in Wabi app and PWA.

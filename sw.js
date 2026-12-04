@@ -12,7 +12,7 @@
 // Fallback: if triggers are unsupported, main thread fires the
 // notification immediately on open and still shows the in-page banner.
 
-const CACHE = 'birthdays-standalone-v1';
+const CACHE = 'birthdays-standalone-v2';
 const SHELL = [
   './',
   './index.html',
