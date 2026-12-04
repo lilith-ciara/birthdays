@@ -9,7 +9,7 @@ Live URL (after Pages enable): `https://lilith-ciara.github.io/birthdays/`
 - Month calendar with swipe, prev/next, search (bottom), add bar
 - Gothic plum/blood-red look, Queen crown 👑, Rafeen 🖤 (May 31), anniversary 💍 moments
 - Spooky-but-melodious ringtone: Vampire Waltz (default), Bloodmoon Hum, Endless Night — procedural Web Audio, no audio files
-- Notifications that work outside the tab: scheduled via Service Worker `showTrigger` + browser Notification API, with lead-time selector (day / day-before / 7-days)
+- Scheduled notifications (Android Chrome installed only): via Service Worker `showTrigger` + browser Notification API, with lead-time selector (day / day-before / 7-days). iOS does not support scheduled triggers; there is no server push on static GitHub Pages. Requires install + permission + re-open to re-register.
 - Installable PWA (manifest + service worker, offline cache)
 
 ## Install it (phone)
@@ -18,7 +18,15 @@ Live URL (after Pages enable): `https://lilith-ciara.github.io/birthdays/`
 2. Tap **Install** (or ⋮ menu → Install app / Add to Home screen)
 3. Open from home screen — now it is standalone
 4. In the app: turn on ringtone, tap **Enable notifications**, choose lead time, then **Test notification** and **Test chime**
-5. Keep the PWA installed — scheduled alerts can fire even when the tab is closed (Android Chrome). Browser limits apply: iOS Safari restricts background notifications; Wabi widget / in-page banner remains the fallback.
+5. Keep the PWA installed — on Android Chrome, scheduled alerts can fire even when the tab is closed, but only after the app has been opened with permission granted so `scheduleTriggers()` has registered them. Re-open the app to re-register (the app auto-schedules on load when permission is granted and `showTrigger` is supported). iOS Safari does not support scheduled triggers; the in-page banner / on-open alert is the fallback.
+
+
+## Limitations
+
+- **Test vs scheduled:** Test notification only proves notifications work while the app is open. It does not prove scheduled closed-tab triggers will fire. The “Scheduled alert(s)” message reports only successfully registered `showTrigger` notifications; failures are counted explicitly.
+- **Browser support:** Scheduled triggers need Android Chrome installed. iOS Safari does not support `showTrigger`. If unsupported, alerts fire when you open the app.
+- **No server push:** GitHub Pages is static — there is no server push. Triggers must be re-registered by opening the app; the service worker `periodicsync` handler cannot re-register missed triggers (it has no access to localStorage birthday data), so missed triggers are not recovered in the background.
+- **Ringtone:** The ringtone plays only when you open the app on a birthday. It cannot ring while the app is closed.
 
 ## Data
 

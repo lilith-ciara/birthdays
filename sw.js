@@ -3,16 +3,18 @@
 // triggers (showTrigger) registered by the main thread, and open the
 // app when a notification is tapped.
 //
-// Why this fixes "outside the app": when installed as a PWA, the
-// browser keeps the SW registration. Main thread registers showTrigger
-// notifications for each upcoming birthday at 09:00 (minus lead days).
-// The browser fires them even if the tab is closed, as long as the PWA
-// stays installed. No server push needed for scheduled local triggers.
+// Scheduled notifications (Android Chrome installed only): when installed
+// as a PWA, the browser keeps the SW registration. Main thread registers
+// showTrigger notifications for each upcoming birthday at 09:00 (minus
+// lead days). The browser fires them even if the tab is closed, as long
+// as the PWA stays installed. iOS Safari does not support showTrigger.
+// No server push exists on static GitHub Pages — triggers must be
+// re-registered by opening the app (see app.js scheduleTriggers on load).
 //
 // Fallback: if triggers are unsupported, main thread fires the
 // notification immediately on open and still shows the in-page banner.
 
-const CACHE = 'birthdays-standalone-v4';
+const CACHE = 'birthdays-standalone-v5';
 const SHELL = [
   './',
   './index.html',
@@ -81,9 +83,13 @@ self.addEventListener('message', (e) => {
   if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
-// Periodic Background Sync fallback (Chrome Android): sync can wake the
-// SW to re-check, but actual triggers are scheduled from the main thread.
-// If the app is opened regularly, main thread re-registers each time.
+// Periodic Background Sync limitation (Chrome Android, best-effort):
+// the SW has no access to localStorage birthday data, so this handler
+// cannot re-register missed showTrigger notifications and cannot play a
+// ringtone. Missed triggers are not recovered in the background — the
+// main thread must re-register on next open (scheduleTriggers on load).
+// This stub intentionally does nothing: it must not claim to re-check
+// birthdays it cannot see.
 self.addEventListener('periodicsync', (e) => {
   if (e.tag === 'birthdays-check') {
     e.waitUntil(Promise.resolve());

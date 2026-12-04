@@ -45,7 +45,7 @@
       <span class="ringtoneIcon" aria-hidden="true">🎶</span>
       <div class="ringtoneTitles">
         <div class="ringtoneTitle">Birthday ringtone 🦇</div>
-        <div class="ringtoneSub">Soft gothic chime, gentle and hummable. Plays when you open on a birthday.</div>
+        <div class="ringtoneSub">Soft gothic chime, gentle and hummable. Plays only when you open the app on a birthday — it cannot ring while the app is closed.</div>
       </div>
       <button id="ringtoneToggle" class="toggle on" aria-pressed="true" aria-label="Toggle birthday ringtone"><span class="toggleKnob"></span></button>
     </div>
@@ -67,7 +67,7 @@
         <div class="notifHead">
           <div class="notifTitles">
             <div class="ringtoneTitle">🔔 Birthday notifications — standalone</div>
-            <div class="notifSub">Scheduled alerts fire from the service worker even when this tab is closed (installed PWA). If triggers are blocked, the in-page banner still shows on open.</div>
+            <div class="notifSub">Scheduled alerts (Android Chrome installed only) fire from the service worker even when this tab is closed. iOS does not support scheduled triggers — alerts then fire on open. Re-open the app to re-register scheduled alerts.</div>
           </div>
           <button id="notifToggle" class="toggle" aria-pressed="false" aria-label="Toggle notifications"><span class="toggleKnob"></span></button>
         </div>
@@ -86,6 +86,7 @@
           <button id="rescheduleBtn" class="btn ghost">⏰ Re-schedule alerts</button>
         </div>
         <div id="schedMsg" class="ringtoneMsg" aria-live="polite"></div>
+        <div class="notifHint">📲 <strong>Test vs scheduled:</strong> Test notification only proves notifications work while the app is open. Scheduled triggers are Android Chrome installed only (iOS unsupported), need permission + re-open to re-register, and there is no server push on static GitHub Pages. A successful test does not guarantee a closed-tab alert — check the “Scheduled alerts” message for registration results.</div>
         <div class="upcomingBox"><div class="upcomingTitle">Coming up — will notify</div><div id="upcomingList"></div></div>
       </div>
     </div>
@@ -153,7 +154,7 @@
     </div>
   </div>
 
-  <p><small>Standalone build. Data lives on this device (localStorage). 31 seed birthdays from your Wabi app are pre-loaded. Browser limits: scheduled triggers work best on Android Chrome when installed; iOS Safari restricts background notifications.</small></p>
+  <p><small>Standalone build. Data lives on this device (localStorage). 31 seed birthdays from your Wabi app are pre-loaded. Limits: scheduled triggers need Android Chrome installed + permission + re-open to re-register (iOS unsupported, no server push on GitHub Pages). Ringtone plays only on open, never while closed.</small></p>
 </main>
 <script src="seed-data.js"></script>
 <script src="app.js"></script>
