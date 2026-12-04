@@ -1,0 +1,93 @@
+:root{
+  color-scheme:dark;
+  --accent:#9E1120; --accent-bright:#D12A3F; --plum:#241428; --panel:#16121A;
+  --panel-2:#1D1622; --surface:#241A2B; --surface-2:#2E2233; --text:#EDE6DA;
+  --muted:#A99BAE; --silver:#C9C2CE; --gold:#D8C9A3; --border:#4A2233;
+  --border-soft:#382136; --danger:#E85D6A; --bg:#0B0810;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%}
+body{font-family:'Fraunces',Georgia,serif;color:var(--text);background:radial-gradient(120% 70% at 50% 0%,#2A1226 0%,#140E1B 46%,#0B0810 100%);min-height:100dvh}
+main{padding:16px 16px 110px;max-width:720px;margin:0 auto}
+h1{font-style:italic;margin:8px 0 4px;font-size:28px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.btn{font-family:inherit;min-height:44px;border-radius:999px;border:1px solid var(--border);padding:0 16px;font-size:15px;font-weight:600;cursor:pointer;background:var(--surface);color:var(--text)}
+.btn.primary{background:linear-gradient(160deg,#B3122F,#6E0A1A);color:#FFF5EC;border-color:#D12A3F}
+.btn.secondary{background:var(--surface-2)}
+.btn.ghost{background:transparent;color:var(--silver)}
+.btn.danger{color:var(--danger)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--silver)}
+.field input,.field select{font-family:inherit;min-height:44px;border-radius:10px;border:1px solid var(--border-soft);background:#120E16;color:var(--text);padding:0 12px;font-size:16px}
+.card,.ringtoneCard,.monthCal,.formCard,.calendar{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.ringtoneCard{padding:14px;margin:12px 0 16px}
+.ringtoneHead,.notifHead{display:flex;align-items:center;gap:12px}
+.ringtoneIcon{width:44px;height:44px;border-radius:12px;background:linear-gradient(160deg,#3A0E1E,#16121A);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.ringtoneTitles,.notifTitles{flex:1;min-width:0}
+.ringtoneTitle{font-style:italic;font-size:17px;font-weight:700}
+.ringtoneSub,.notifSub{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4}
+.toggle{width:52px;height:30px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);padding:3px;cursor:pointer;flex:none;display:flex;align-items:center}
+.toggleKnob{width:22px;height:22px;border-radius:999px;background:#7A6A7E;transition:.18s}
+.toggle.on{background:linear-gradient(160deg,#B3122F,#6E0A1A);border-color:var(--accent-bright)}
+.toggle.on .toggleKnob{transform:translateX(22px);background:#FFF5EC}
+.ringtoneBody{margin-top:12px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border-soft);padding-top:12px}
+.ringtoneMsg{font-size:13px;color:var(--gold)}
+.notifBlock{margin-top:12px;border-top:1px solid var(--border-soft);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.notifStatus{font-size:13px;color:var(--gold)}
+.notifHint{font-size:13px;color:var(--silver);line-height:1.4}
+.upcomingBox{background:#120E16;border:1px solid var(--border-soft);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.upcomingTitle{font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
+.upcomingLine{font-size:14px}
+.ringAlert{background:linear-gradient(180deg,#2A0E18,#16121A);border:1px solid #D12A3F;border-radius:16px;padding:12px;margin:12px 0 16px;box-shadow:0 12px 32px rgba(92,10,24,.55)}
+.ringAlertInner{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ringBell{width:48px;height:48px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#E85D6A,#6E0A1A 70%);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.ringText{flex:1;min-width:200px}
+.ringTitle{font-style:italic;font-size:17px;font-weight:700}
+.ringSub{font-size:13px;color:var(--silver);margin-top:2px}
+.monthCal{padding:14px 12px 16px;margin-bottom:16px}
+.monthHeader{display:flex;align-items:center;gap:6px;margin-bottom:8px;border-bottom:1px solid var(--border-soft);padding-bottom:8px}
+.monthControls{display:flex;gap:4px;flex:1}
+.monthSelect{appearance:none;border:none;background:transparent;color:var(--text);font-family:inherit;font-size:18px;font-weight:700;padding:8px 4px;cursor:pointer}
+.calNav{width:40px;height:40px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--silver);font-size:24px;cursor:pointer;flex:none}
+.todayBtn{min-height:40px;padding:0 12px;font-size:14px}
+.monthGrid,.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;touch-action:pan-y}
+.monthDow,.calDow{text-align:center;font-size:12px;color:var(--gold);font-weight:700;padding:6px 0}
+.monthBlank{min-height:58px}.calBlank{min-height:42px}
+.monthDay{min-height:58px;width:100%;border:none;background:transparent;border-radius:12px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--text)}
+.monthDay.selected{background:rgba(158,17,32,.22);box-shadow:inset 0 0 0 1px rgba(209,42,63,.45)}
+.dayNum{width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.dayNum.todayNum{color:#E85D6A;font-weight:800}
+.dayNum.sel{background:linear-gradient(160deg,#B3122F,#6E0A1A);color:#FFF5EC;font-weight:700}
+.monthMarkers{display:flex;flex-direction:column;gap:2px;width:100%}
+.monthMarker{font-size:10px;line-height:1.2;background:linear-gradient(90deg,#6E0A1A,#9E1120);color:#FFF5EC;border-radius:6px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.selectedHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 10px;border-bottom:1px solid var(--border-soft);padding-bottom:8px}
+.selectedTitle{font-style:italic;font-size:19px;font-weight:700;margin:0}
+.card{margin-bottom:12px;overflow:hidden}
+.cardHead{width:100%;display:flex;gap:12px;align-items:center;background:none;border:none;padding:12px;text-align:left;color:inherit;cursor:pointer}
+.leaf{flex:none;width:52px;height:52px;border-radius:10px;background:linear-gradient(160deg,#3A0E1E,#16121A 70%);border:1px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.leafMonth{font-size:11px;color:var(--gold);text-transform:uppercase}
+.leafDay{font-size:20px;font-weight:700;line-height:1}
+.cardName{font-style:italic;font-size:17px;font-weight:700}
+.cardMeta{font-size:13px;color:var(--muted)}
+.cardLabel{font-size:13px;color:#E8A0A8}
+.cardBody{padding:12px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border-soft)}
+.groupTitle{font-style:italic;font-size:14px;font-weight:700;color:var(--gold);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.14em}
+.formCard{padding:16px;display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.calendar{padding:16px;display:flex;flex-direction:column;gap:8px}
+.calSelected{font-style:italic;font-size:16px;font-weight:700;color:var(--gold)}
+.calHeader{display:flex;align-items:center;gap:8px}
+.calControls{display:flex;gap:4px;flex:1}
+.calDay{min-height:42px;width:42px;height:42px;margin:0 auto;border-radius:999px;border:none;background:transparent;color:var(--text);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.calDay.today{color:#E85D6A;font-weight:800}
+.calDay.selected{background:linear-gradient(160deg,#B3122F,#6E0A1A);color:#FFF5EC;font-weight:700}
+.bottomBar{position:sticky;bottom:10px;z-index:20;display:flex;gap:8px;align-items:center;margin-top:18px;padding:8px;background:rgba(18,14,22,.94);border:1px solid var(--border);border-radius:999px;box-shadow:0 14px 36px rgba(0,0,0,.65)}
+.bottomSearch{flex:1;min-width:0}
+.bottomAdd{flex:1;min-width:0;display:flex;gap:6px}
+.searchInput,.addInput{font-family:inherit;min-height:44px;border-radius:999px;border:1px solid var(--border);background:#120E16;color:var(--text);padding:0 14px;font-size:15px;width:100%}
+@media (max-width:420px){.bottomBar{flex-direction:column;align-items:stretch;border-radius:20px}}
+.empty{text-align:center;padding:24px;color:var(--muted)}
+.noBday{color:var(--muted);font-size:14px}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.install{display:none;background:linear-gradient(160deg,#B3122F,#6E0A1A);border:1px solid var(--accent-bright);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.install.show{display:block}
+small{color:var(--muted)}

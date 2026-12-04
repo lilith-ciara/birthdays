@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0810">
+<title>Birthdays 🦇 Vampire Gothic Calendar</title>
+<meta name="description" content="Spooky-melodious birthday calendar with ringtone and notifications that work outside the tab. Installable PWA.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>🎂 Birthdays 🦇</h1>
+  <p class="sub">Vampire-gothic calendar — swipe months, hear the soft chime, get notified even outside this tab. Install to home screen for true standalone use.</p>
+
+  <div id="installBox" class="install">
+    <strong>📲 Install Birthdays as a standalone app</strong><br>
+    Tap Install — then it lives on your home screen and scheduled notifications can fire even when this tab is closed.
+    <div class="row" style="margin-top:8px"><button id="installBtn" class="btn primary">Install</button></div>
+  </div>
+
+  <div id="ringAlert" class="ringAlert" hidden>
+    <div class="ringAlertInner">
+      <div class="ringBell" aria-hidden="true">🔔</div>
+      <div class="ringText">
+        <div class="ringTitle" id="ringTitle">🎂 Birthday today!</div>
+        <div class="ringSub" id="ringSub">Tap to hear your soft gothic chime</div>
+      </div>
+      <div class="row">
+        <button id="ringNowBtn" class="btn primary">🔔 Ring now</button>
+        <button id="ringStopBtn" class="btn primary" hidden>Stop</button>
+        <button id="snoozeBtn" class="btn ghost">Snooze 5 min</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="ringtoneCard" aria-label="Ringtone settings">
+    <div class="ringtoneHead">
+      <span class="ringtoneIcon" aria-hidden="true">🎶</span>
+      <div class="ringtoneTitles">
+        <div class="ringtoneTitle">Birthday ringtone 🦇</div>
+        <div class="ringtoneSub">Soft gothic chime, gentle and hummable. Plays when you open on a birthday.</div>
+      </div>
+      <button id="ringtoneToggle" class="toggle on" aria-pressed="true" aria-label="Toggle birthday ringtone"><span class="toggleKnob"></span></button>
+    </div>
+    <div class="ringtoneBody">
+      <label class="field"><span>Tone</span>
+        <select id="toneSelect">
+          <option value="gothic">Vampire Waltz 🦇</option>
+          <option value="blood">Bloodmoon Hum 🩸</option>
+          <option value="bat">Endless Night 🎶</option>
+        </select>
+      </label>
+      <div class="row"><button id="testChimeBtn" class="btn secondary">▶ Test chime</button></div>
+      <div id="testMsg" class="ringtoneMsg" aria-live="polite"></div>
+
+      <div class="notifBlock">
+        <div class="notifHead">
+          <div class="notifTitles">
+            <div class="ringtoneTitle">🔔 Birthday notifications — standalone</div>
+            <div class="notifSub">Scheduled alerts fire from the service worker even when this tab is closed (installed PWA). If triggers are blocked, the in-page banner still shows on open.</div>
+          </div>
+          <button id="notifToggle" class="toggle" aria-pressed="false" aria-label="Toggle notifications"><span class="toggleKnob"></span></button>
+        </div>
+        <div id="notifStatus" class="notifStatus" aria-live="polite">Status: not asked yet</div>
+        <div id="notifHint" class="notifHint"></div>
+        <label class="field"><span>Remind me</span>
+          <select id="leadSelect">
+            <option value="0">On the day only</option>
+            <option value="1" selected>Day before + day</option>
+            <option value="7">7 days before + day</option>
+          </select>
+        </label>
+        <div class="row">
+          <button id="enableBtn" class="btn secondary">🔔 Enable notifications</button>
+          <button id="testNotifBtn" class="btn ghost">📲 Test notification</button>
+          <button id="rescheduleBtn" class="btn ghost">⏰ Re-schedule alerts</button>
+        </div>
+        <div id="schedMsg" class="ringtoneMsg" aria-live="polite"></div>
+        <div class="upcomingBox"><div class="upcomingTitle">Coming up — will notify</div><div id="upcomingList"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="monthCal" aria-label="Calendar">
+    <div class="monthHeader">
+      <button id="prevBtn" class="calNav" aria-label="Previous month">‹</button>
+      <div class="monthControls">
+        <select id="monthSelect" class="monthSelect" aria-label="Month"></select>
+        <select id="yearSelect" class="monthSelect" aria-label="Year"></select>
+      </div>
+      <button id="nextBtn" class="calNav" aria-label="Next month">›</button>
+      <button id="todayBtn" class="btn ghost todayBtn">📅 Today</button>
+    </div>
+    <div class="monthGrid" id="monthGrid" role="grid" aria-label="Birthdays calendar"></div>
+  </section>
+
+  <section aria-label="Selected day">
+    <div class="selectedHead">
+      <h2 class="selectedTitle" id="selectedTitle">🎂 Select a date 🎉 🩸</h2>
+      <button id="addOnDateBtn" class="btn secondary">+ 🎂 Add</button>
+    </div>
+    <div id="selectedList"></div>
+  </section>
+
+  <div id="groups"></div>
+
+  <div class="bottomBar">
+    <input id="searchInput" class="searchInput bottomSearch" type="search" placeholder="🔍 Search… 🎂" aria-label="Search birthdays">
+    <div class="bottomAdd">
+      <input id="quickInput" class="addInput" type="text" placeholder="🎂 Add name…" aria-label="Add birthday name">
+      <button id="quickAddBtn" class="btn primary">+ Add</button>
+    </div>
+  </div>
+
+  <div id="formWrap" hidden>
+    <div class="formCard">
+      <h3 style="margin:0">Add / edit birthday</h3>
+      <label class="field"><span>Name</span><input id="formName" type="text" placeholder="Friend name"></label>
+      <div class="calendar">
+        <div class="calSelected" id="formDateLabel">Pick a date</div>
+        <div class="calHeader">
+          <button id="formPrev" class="calNav" aria-label="Previous month">‹</button>
+          <div class="calControls">
+            <select id="formMonth" class="monthSelect" aria-label="Month"></select>
+            <select id="formYear" class="monthSelect" aria-label="Year"></select>
+          </div>
+          <button id="formNext" class="calNav" aria-label="Next month">›</button>
+        </div>
+        <div class="calGrid" id="formGrid" role="grid" aria-label="Pick date"></div>
+      </div>
+      <label class="field"><span>Type</span>
+        <select id="formKind">
+          <option value="birthday">Birthday</option>
+          <option value="anniversary">Anniversary</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label class="field"><span>Label (optional)</span><input id="formLabel" type="text" placeholder="e.g. Best friend" maxlength="60"></label>
+      <div class="row">
+        <button id="formCancel" class="btn ghost">Cancel</button>
+        <button id="formSave" class="btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <p><small>Standalone build. Data lives on this device (localStorage). 31 seed birthdays from your Wabi app are pre-loaded. Browser limits: scheduled triggers work best on Android Chrome when installed; iOS Safari restricts background notifications.</small></p>
+</main>
+<script src="seed-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

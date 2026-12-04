@@ -1,23 +1,36 @@
-# Birthdays 🖤👑🦇
+# Birthdays 🦇 — Vampire Gothic Calendar (Standalone PWA)
 
-Vampire gothic birthday calendar made for Najifah.
+Independent standalone version of Najifah's Birthdays app. No Wabi SDK — runs as a normal installable web app from GitHub Pages, with her 31 birthdays pre-loaded.
 
-- Month calendar visible on open, Samsung-style with swipe to change month
-- Fraunces romantic serif, near-black plum, blood-red selected day, bone-pale text
-- Search + add bar at bottom
-- 🖤 May 31 — Rafeen (black heart)
-- 👑 Aug 5 — Queen (crown)
-- 💍 marriage day ring emoji
-- 🎂 birthdays
-- 31 occasions imported from Google Calendar (tahsinnajifah@gmail.com)
+Live URL (after Pages enable): `https://lilith-ciara.github.io/birthdays/`
 
-## App id
+## What it does
 
-`b12f6b0a03e53ad464df9a6c` — Wabi private Birthdays app v15.
+- Month calendar with swipe, prev/next, search (bottom), add bar
+- Gothic plum/blood-red look, Queen crown 👑, Rafeen 🖤 (May 31), anniversary 💍 moments
+- Spooky-but-melodious ringtone: Vampire Waltz (default), Bloodmoon Hum, Endless Night — procedural Web Audio, no audio files
+- Notifications that work outside the tab: scheduled via Service Worker `showTrigger` + browser Notification API, with lead-time selector (day / day-before / 7-days)
+- Installable PWA (manifest + service worker, offline cache)
 
-## Source layout
+## Install it (phone)
 
-- `store/` — occasions store, gift ideas
-- `types/` — Occasion / GiftIdea definitions
-- `web/screens/HomeScreen.tsx` — calendar, cards, bottom bar
-- `web/styles/index.css` — gothic theme
+1. Open `https://lilith-ciara.github.io/birthdays/` in Chrome (Android)
+2. Tap **Install** (or ⋮ menu → Install app / Add to Home screen)
+3. Open from home screen — now it is standalone
+4. In the app: turn on ringtone, tap **Enable notifications**, choose lead time, then **Test notification** and **Test chime**
+5. Keep the PWA installed — scheduled alerts can fire even when the tab is closed (Android Chrome). Browser limits apply: iOS Safari restricts background notifications; Wabi widget / in-page banner remains the fallback.
+
+## Data
+
+31 seed birthdays from Wabi v18 are bundled in `seed-data.js` (e.g. Apshori Dec 5, Muzahid Dec 9, Queen Aug 5, Rafeen May 31). After first load, all data lives on the device in `localStorage`. No server, no account.
+
+## Files
+
+- `index.html` — standalone shell
+- `style.css` — gothic theme
+- `app.js` — calendar, ringtone, notifications, install prompt
+- `sw.js` — service worker (cache, scheduled triggers, notification clicks)
+- `seed-data.js` — 31 seed occasions
+- `manifest.webmanifest`, `icon-192.png`, `icon-512.png` — PWA
+
+Keep existing Wabi source (`web/`, `store/`, `types/`, `business-logic.ts`) for reference — the standalone PWA does not depend on it.
