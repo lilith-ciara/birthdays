@@ -12,7 +12,7 @@
 // Fallback: if triggers are unsupported, main thread fires the
 // notification immediately on open and still shows the in-page banner.
 
-const CACHE = 'birthdays-standalone-v3';
+const CACHE = 'birthdays-standalone-v4';
 const SHELL = [
   './',
   './index.html',
@@ -21,7 +21,9 @@ const SHELL = [
   './seed-data.js',
   './manifest.webmanifest',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './apple-touch-icon.png',
+  './favicon.ico'
 ];
 
 self.addEventListener('install', (e) => {
